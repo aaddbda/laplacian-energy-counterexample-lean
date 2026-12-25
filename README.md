@@ -4,7 +4,7 @@
 - **Affiliation**: East China University of Science and Technology, Shanghai, China
 - **ORCID**: https://orcid.org/0009-0005-2875-719X
 - **Repository**: https://github.com/aaddbda/laplacian-energy-counterexample-lean
-- **DOI**: `10.5281/zenodo.PENDING` (to be backfilled upon minting)
+- **DOI**: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25621230.svg)](https://doi.org/10.5281/zenodo.25621230) (Concept DOI: `10.5281/zenodo.25621230`; `v1.0.0` Version DOI: `10.5281/zenodo.25621231`)
 - **Date**: December 25, 2026
 
 ## Main Result
