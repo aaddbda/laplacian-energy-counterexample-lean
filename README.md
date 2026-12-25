@@ -11,15 +11,15 @@
 ## Main Results (`v2.0.0` — 4 Lean 4.36.0 Modules, 45/45 Standard-Axiom Declarations)
 
 We disprove Cazenave's Laplacian energy–independence number conjecture (`arXiv:2611.03879v2`, Table 1 #40),
-$$\operatorname{LE}(G) = \sum_{i=1}^{n} |\mu_i - \bar{d}(G)| \ge 2(n - \alpha(G)),$$
-together with its signless Laplacian analogue $\operatorname{LE}^+(G) \ge 2(n - \alpha(G))$:
+$$\mathrm{LE}(G) = \sum_{i=1}^{n} |\mu_i - \bar{d}(G)| \ge 2(n - \alpha(G)),$$
+together with its signless Laplacian analogue $\mathrm{LE}^+(G) \ge 2(n - \alpha(G))$:
 
 | Module | Main Theorem | Result |
 | :--- | :--- | :--- |
 | `LaplacianEnergyN2b.lean` (`v1.0.0`) | `RouteC.cazenave_n2b_disproved` | Infinite family $G_t = K_{3t-3} -_{\mathrm{bridge}} (K_{3t} - t P_3)$ ($t \ge 5$, smallest $n = 27$, $\alpha = 3$, margin $-0.261949 \to -2/3$) |
-| `LaplacianEnergyUnbounded.lean` (`v2.0.0`) | `LaplacianEnergyUnbounded.cazenave_n2b_unbounded` | **Unbounded violation**: star-bridged family $H_{k,t}$ ($k \ge 1, t \ge 7$) achieves $\operatorname{LE}(G) - 2(n - \alpha(G)) < -M$ for **every** $M \in \mathbb{R}$ |
-| `LaplacianEnergyN20.lean` (`v2.0.0`) | `LaplacianEnergyN20.cazenave_n2b_disproved_n20` | **Order compression to $n = 20$**: $K_8 -_{\mathrm{bridge}} (K_{12} - 3 \cdot \mathrm{diamond})$ ($m = 80$, $\alpha = 4$, $\bar{d} = 8$, $\operatorname{LE} \approx 31.65527 < 32$, diff $-0.344726$) |
-| `SignlessLaplacianEnergyN19.lean` (`v2.0.0`) | `SignlessLaplacianEnergyN19.signless_cazenave_n2b_disproved_n19` | **Signless Laplacian disproof at $n = 19$**: $K_9 -_{\mathrm{bridge}} (K_{10} - \mathrm{Petersen})$ ($m = 67$, $\alpha = 3$, $\bar{d} = 134/19$, $\operatorname{LE}^+ \le 32 - 2/19 < 32$, exact diff $-0.979946$) |
+| `LaplacianEnergyUnbounded.lean` (`v2.0.0`) | `LaplacianEnergyUnbounded.cazenave_n2b_unbounded` | **Unbounded violation**: star-bridged family $H_{k,t}$ ($k \ge 1, t \ge 7$) achieves $\mathrm{LE}(G) - 2(n - \alpha(G)) < -M$ for **every** $M \in \mathbb{R}$ |
+| `LaplacianEnergyN20.lean` (`v2.0.0`) | `LaplacianEnergyN20.cazenave_n2b_disproved_n20` | **Order compression to $n = 20$**: $K_8 -_{\mathrm{bridge}} (K_{12} - 3 \cdot \mathrm{diamond})$ ($m = 80$, $\alpha = 4$, $\bar{d} = 8$, $\mathrm{LE} \approx 31.65527 < 32$, diff $-0.344726$) |
+| `SignlessLaplacianEnergyN19.lean` (`v2.0.0`) | `SignlessLaplacianEnergyN19.signless_cazenave_n2b_disproved_n19` | **Signless Laplacian disproof at $n = 19$**: $K_9 -_{\mathrm{bridge}} (K_{10} - \mathrm{Petersen})$ ($m = 67$, $\alpha = 3$, $\bar{d} = 134/19$, $\mathrm{LE}^+ \le 32 - 2/19 < 32$, exact diff $-0.979946$) |
 
 All proofs are completely floating-point free and Sturm free, with zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, and zero warnings (`[propext, Classical.choice, Quot.sound]` only).
 
