@@ -1,0 +1,7 @@
+'RouteC.laplacianEnergy_lt_four_mul_avgDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteC.counterexampleGraph_connected' depends on axioms: [propext, Quot.sound]
+'RouteC.counterexampleGraph_indepNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteC.counterexampleGraph_avgDegree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteC.counterexampleGraph_quadForm_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteC.cazenave_n2b_disproved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteC.cazenave_n2b_counterexample_n27' depends on axioms: [propext, Classical.choice, Quot.sound]

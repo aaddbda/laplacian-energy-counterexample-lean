@@ -1,0 +1,36 @@
+C5-N2b Independent 60-digit mpmath Verification
+Input: route_c/receipts/n2b_vns_results.json
+SHA256: bef7b42909cdde6ad3bf41246d831e7de40ca6f860d23578570c454f10ddedef
+----------------------------------------------------------------------------------------
+[ 1] barbell(12,15)+sa        n=27 m=162 a= 3 tau=24 LE=47.7380507315829037 diff=-0.261949268417096349 COUNTEREXAMPLE!
+[ 2] exact_K7_box_K2          n=14 m= 49 a= 2 tau=12 LE=24.0 diff=9.95682444457782673e-60 OK
+[ 3] exact_K4_box_K2          n= 8 m= 16 a= 2 tau= 6 LE=12.0 diff=2.48920611114445668e-60 OK
+[ 4] exact_K5_box_K2          n=10 m= 25 a= 2 tau= 8 LE=16.0 diff=2.48920611114445668e-60 OK
+[ 5] exact_K3_box_K2          n= 6 m=  9 a= 2 tau= 4 LE=8.0 diff=2.48920611114445668e-60 OK
+[ 6] exact_K8-M4              n= 8 m= 24 a= 2 tau= 6 LE=12.0 diff=4.97841222228891337e-60 OK
+[ 7] exact_K6-M3              n= 6 m= 12 a= 2 tau= 4 LE=8.0 diff=0.0 OK
+[ 8] er_p85+sa                n=12 m= 54 a= 3 tau= 9 LE=18.0 diff=1.99136488891556535e-59 OK
+[ 9] exact_K6_box_K2          n=12 m= 36 a= 2 tau=10 LE=20.0 diff=1.49352366668667401e-59 OK
+[10] exact_K10_box_K2         n=20 m=100 a= 2 tau=18 LE=36.0 diff=2.98704733337334802e-59 OK
+[11] exact_K8_box_K2          n=16 m= 64 a= 2 tau=14 LE=28.0 diff=7.46761833343337005e-60 OK
+[12] exact_K14-M7             n=14 m= 84 a= 2 tau=12 LE=24.0 diff=4.97841222228891337e-60 OK
+[13] exact_K9_box_K2          n=18 m= 81 a= 2 tau=16 LE=32.0 diff=-4.97841222228891337e-60 OK
+[14] exact_K10-M5             n=10 m= 40 a= 2 tau= 8 LE=16.0 diff=0.0 OK
+[15] exact_K20-M10            n=20 m=180 a= 2 tau=18 LE=36.0 diff=5.97409466674669604e-59 OK
+[16] exact_K12-M6             n=12 m= 60 a= 2 tau=10 LE=20.0 diff=2.73812672225890235e-59 OK
+[17] exact_K12_box_K2         n=24 m=144 a= 2 tau=22 LE=44.0 diff=1.99136488891556535e-59 OK
+[18] exact_K14_box_K2         n=28 m=196 a= 2 tau=26 LE=52.0 diff=4.97841222228891337e-59 OK
+[19] exact_K15_box_K2         n=30 m=225 a= 2 tau=28 LE=56.0 diff=6.96977711120447871e-59 OK
+[20] exact_K13_box_K2         n=26 m=169 a= 2 tau=24 LE=48.0 diff=2.98704733337334802e-59 OK
+[21] exact_K24-M12            n=24 m=264 a= 2 tau=22 LE=44.0 diff=1.49352366668667401e-58 OK
+[22] exact_K18_box_K2         n=36 m=324 a= 2 tau=34 LE=68.0 diff=8.96114200012004406e-59 OK
+[23] exact_K21_box_K2         n=42 m=441 a= 2 tau=40 LE=80.0 diff=1.99136488891556535e-58 OK
+[24] exact_K11_box_K2         n=22 m=121 a= 2 tau=20 LE=40.0 diff=1.99136488891556535e-59 OK
+[25] exact_K17_box_K2         n=34 m=289 a= 2 tau=32 LE=64.0 diff=6.96977711120447871e-59 OK
+[26] exact_K16-M8             n=16 m=112 a= 2 tau=14 LE=28.0 diff=-4.97841222228891337e-60 OK
+[27] exact_K16_box_K2         n=32 m=256 a= 2 tau=30 LE=60.0 diff=1.99136488891556535e-59 OK
+[28] er_p85+sa                n=18 m=135 a= 3 tau=15 LE=30.0 diff=7.46761833343337005e-60 OK
+[29] exact_K18-M9             n=18 m=144 a= 2 tau=16 LE=32.0 diff=3.98272977783113069e-59 OK
+[30] exact_K30-M15            n=30 m=420 a= 2 tau=28 LE=56.0 diff=1.84201252224689795e-58 OK
+----------------------------------------------------------------------------------------
+Verified 30 graphs at 60-digit mpmath. min_diff=-0.261949268417096349, counterexamples=1

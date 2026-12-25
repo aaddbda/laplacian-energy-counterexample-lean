@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this formal proof, code, or paper, please cite it as below."
+title: "An Infinite Family of Counterexamples to the Laplacian Energy–Independence Number Conjecture, Formally Verified in Lean 4"
+version: 1.0.0
+date-released: 2026-12-25
+license: Apache-2.0
+repository-code: "https://github.com/aaddbda/laplacian-energy-counterexample-lean"
+authors:
+  - family-names: Ke
+    given-names: Wangchaohong
+    affiliation: "East China University of Science and Technology, Shanghai, China"
+    email: kewangchaohong@gmail.com
+    orcid: "https://orcid.org/0009-0005-2875-719X"
+keywords:
+  - Laplacian energy
+  - independence number
+  - spectral graph theory
+  - counterexample
+  - Lean 4

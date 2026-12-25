@@ -1,0 +1,375 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{placeins}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\LE}{\operatorname{LE}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\title{\textbf{An Infinite Family of Counterexamples to the\\
+Laplacian Energy--Independence Number Conjecture,\\
+Formally Verified in Lean~4}}
+
+\author{
+  Wangchaohong Ke\\
+  \small East China University of Science and Technology, Shanghai, China\\
+  \small \href{mailto:kewangchaohong@gmail.com}{kewangchaohong@gmail.com} \quad|\quad
+  ORCID: \href{https://orcid.org/0009-0005-2875-719X}{0009-0005-2875-719X}
+}
+
+\date{Preprint --- December 25, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Let $G$ be a finite connected simple graph on $n$ vertices and $m$ edges, with
+Laplacian eigenvalues $0 = \mu_1 \le \mu_2 \le \dots \le \mu_n$ and average degree
+$\bar{d} = 2m/n$. The Laplacian energy of $G$ is defined by
+$\LE(G) = \sum_{i=1}^n |\mu_i - \bar{d}|$. Whereas Fajtlowicz's Graffiti~\#543
+conjecture for the ordinary adjacency energy, $\mathcal{E}(G) \ge 2(n - \alpha(G))$,
+was proved by Kumar and Pragada, the Laplacian analogue
+$\LE(G) \ge 2(n - \alpha(G))$ remained listed as open in Cazenave's 2026
+spectral graph theory benchmark. We disprove this Laplacian conjecture by
+constructing an explicit infinite family of connected counterexamples
+$G_t = K_{3t-3} -_{\mathrm{bridge}} (K_{3t} - t P_3)$ for every integer
+$t \ge 5$, on $n = 6t - 3$ vertices with independence number $\alpha(G_t) = 3$.
+The smallest member $G_5$ has $n = 27$ vertices, $m = 162$ edges, exact integer
+average degree $\bar{d} = 12$, and $\LE(G_5) \approx 47.73805 < 48 = 2(n - \alpha)$.
+Our proof is completely elementary and floating-point free: a codimension-$2$
+quadratic form estimate shows that at most two Laplacian eigenvalues lie below
+$\bar{d}$, forcing $\LE(G_t) < 4\bar{d} \le 12t - 12 = 2(n - \alpha(G_t))$.
+The entire disproof has been formally verified in Lean~4.36.0 with Mathlib
+(zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only).
+In addition, we report an exhaustive check of all $11{,}716{,}571$ connected
+graphs on $n = 10$ vertices (zero violations) and identify a new infinite
+equality family, the clique prisms $K_k \square K_2$, satisfying
+$\LE(K_k \square K_2) = 2(2k - 2) = 2(n - \alpha)$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Laplacian energy; independence number;
+spectral graph theory; counterexample; Lean~4 formal verification.
+
+\noindent\textbf{MSC 2020:} 05C50, 05C69, 15A18, 68V20.
+
+\section{Introduction}
+
+For a finite simple graph $G = (V, E)$ with $n = |V|$ vertices and $m = |E|$
+edges, let $L(G) = D(G) - A(G)$ denote its combinatorial Laplacian matrix, with
+real eigenvalues $0 = \mu_1 \le \mu_2 \le \dots \le \mu_n$. Following Gutman and
+Zhou~\cite{GutmanZhou2006}, the \emph{Laplacian energy} of $G$ is
+\[
+  \LE(G) := \sum_{i=1}^{n} \bigl|\mu_i - \bar{d}\bigr|,
+  \qquad \bar{d} := \frac{2m}{n}.
+\]
+Let $\alpha(G)$ denote the independence number of $G$, i.e., the maximum size
+of a pairwise non-adjacent vertex subset.
+
+In the 1980s, Fajtlowicz's \textsc{Graffiti} program posed Conjecture~\#543
+\cite{Fajtlowicz1988}, asserting that the ordinary adjacency energy satisfies
+$\mathcal{E}(G) \ge 2(n - \alpha(G))$. That adjacency inequality was recently
+proved by Kumar and Pragada~\cite{KumarPragada2026}. In his automated discovery
+benchmark of spectral graph theory inequalities, Cazenave~\cite{Cazenave2026}
+listed the Laplacian counterpart (Table~1, entry~\#40) among the surviving open
+conjectures:
+
+\medskip
+\noindent\textbf{Conjecture (Cazenave~\cite{Cazenave2026}, Table~1 \#40).}
+\emph{For every finite connected simple graph $G$ on $n$ vertices,}
+\begin{equation}\label{eq:conj}
+  \LE(G) \ge 2\bigl(n - \alpha(G)\bigr).
+\end{equation}
+\medskip
+
+We show that~\eqref{eq:conj} is \textbf{false}, by exhibiting an explicit
+infinite family of connected counterexamples starting at $n = 27$. Our discovery
+was guided by an exhaustive scan of all $11{,}716{,}571$ connected graphs on
+$n = 10$ vertices, which revealed tight equality graphs (including the new
+infinite family $K_k \square K_2$) and the nearly tight barbell graphs
+$\mathrm{Barbell}(a, a)$, whose excess $\LE - 2(n - \alpha)$ decays as
+$O(1/a^2)$. Targeted simulated annealing around asymmetric barbells produced
+$G_5$, which generalizes immediately to an infinite parametric family.
+
+\section{A General Codimension-2 Spectral Upper Bound}
+
+Because $\tr(L(G)) = \sum_{v \in V} d_G(v) = n\bar{d}$, the shifted eigenvalues
+satisfy $\sum_{i=1}^n (\mu_i - \bar{d}) = 0$, and therefore
+\begin{equation}\label{eq:le-neg}
+  \LE(G)
+  = \sum_{i=1}^{n} \bigl|\mu_i - \bar{d}\bigr|
+  = 2 \sum_{\mu_i < \bar{d}} \bigl(\bar{d} - \mu_i\bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:codim2}
+Let $G$ be a finite connected simple graph on $n \ge 2$ vertices. Suppose there
+exist two linear functionals $f_1, f_2 : \mathbb{R}^n \to \mathbb{R}$ such that
+for every $x \in \mathbb{R}^n$ with $f_1(x) = f_2(x) = 0$,
+\[
+  x^{\mathsf{T}} L(G) x \ge \bar{d}\,\|x\|_2^2.
+\]
+Then $\LE(G) < 4\bar{d}$.
+\end{lemma}
+
+\begin{proof}
+Let $v_1, \dots, v_n$ be an orthonormal eigenbasis of the real symmetric positive
+semidefinite matrix $L(G)$ with eigenvalues $\mu_1, \dots, \mu_n \ge 0$, and
+set $S := \{i : \mu_i < \bar{d}\}$. We claim that $|S| \le 2$. Indeed, if
+$i_1, i_2, i_3 \in S$ were three distinct indices, the homogeneous system of
+two linear equations $f_1(c_1 v_{i_1} + c_2 v_{i_2} + c_3 v_{i_3}) = 0$ and
+$f_2(c_1 v_{i_1} + c_2 v_{i_2} + c_3 v_{i_3}) = 0$ in three real unknowns would
+admit a nonzero solution $(c_1, c_2, c_3) \ne (0,0,0)$. Putting
+$x = c_1 v_{i_1} + c_2 v_{i_2} + c_3 v_{i_3}$, orthonormality gives
+\[
+  x^{\mathsf{T}} L(G) x
+  = \sum_{r=1}^3 c_r^2 \mu_{i_r}
+  < \bar{d} \sum_{r=1}^3 c_r^2
+  = \bar{d}\,\|x\|_2^2,
+\]
+contradicting the hypothesis.
+
+Since $G$ is connected and $n \ge 2$, we have $\bar{d} > 0$, and the quadratic
+form identity $x^{\mathsf{T}} L(G) x = \sum_{uv \in E(G)} (x_u - x_v)^2$ implies
+that every eigenvector with eigenvalue $0$ is constant on $V(G)$. By
+orthonormality, at most one index $i$ satisfies $\mu_i = 0$. Combining $|S| \le 2$
+with $\mu_i \ge 0$ and~\eqref{eq:le-neg}:
+\begin{itemize}
+  \item if $|S| = 0$, then $\LE(G) = 0 < 4\bar{d}$;
+  \item if $|S| = 1$ with $S = \{i_1\}$, then
+    $\LE(G) = 2(\bar{d} - \mu_{i_1}) \le 2\bar{d} < 4\bar{d}$;
+  \item if $|S| = 2$ with $S = \{i_1, i_2\}$, then $\mu_{i_1} + \mu_{i_2} > 0$,
+    so $\LE(G) = 2(2\bar{d} - \mu_{i_1} - \mu_{i_2}) < 4\bar{d}$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{The Infinite Counterexample Family}
+
+\begin{definition}\label{def:Gt}
+For each integer $t \ge 5$, set $a := 3t - 3$ and $n := 6t - 3$. Define
+$G_t$ on vertex set $V = L \sqcup R$, where $|L| = a$ and $|R| = 3t$, as follows:
+\begin{enumerate}
+  \item $L$ induces a complete graph $K_{3t-3}$;
+  \item $R$ is partitioned into $t$ disjoint triples
+    $T_q = \{r_{3q}, r_{3q+1}, r_{3q+2}\}$ ($0 \le q < t$), and $R$ induces the
+    complete graph $K_{3t}$ with the two edges $\{r_{3q}, r_{3q+1}\}$ and
+    $\{r_{3q+1}, r_{3q+2}\}$ removed inside each triple $T_q$ (i.e., $K_{3t} - t P_3$);
+  \item a single bridge edge connects one vertex $\ell_0 \in L$ to $r_0 \in R$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}\label{thm:main}
+For every integer $t \ge 5$, the graph $G_t$ is connected, simple, has order
+$n = 6t - 3$, size $m = 9t^2 - 14t + 7$, independence number $\alpha(G_t) = 3$,
+and satisfies
+\[
+  \LE(G_t) < 2\bigl(n - \alpha(G_t)\bigr).
+\]
+In particular, at $t = 5$ the graph $G_5$ has $n = 27$ vertices, $m = 162$
+edges, integer average degree $\bar{d} = 12$, $\alpha(G_5) = 3$, and
+$\LE(G_5) < 48$.
+\end{theorem}
+
+\begin{proof}
+\emph{Connectivity.} The clique $L$ is connected, and $r_0$ is adjacent to
+every vertex of $R \setminus T_0$. Each remaining vertex of $T_0 \setminus \{r_0\}$
+is adjacent to $r_3 \in T_1$, which is adjacent to $r_0$. The bridge
+$\{\ell_0, r_0\}$ connects $L$ and $R$.
+
+\emph{Independence number.} The vertex set partitions into three cliques:
+$L$, the set of $t$ midpoints $\{r_{3q+1} : 0 \le q < t\}$, and the set of $2t$
+endpoints $\{r_{3q}, r_{3q+2} : 0 \le q < t\}$. Hence $\alpha(G_t) \le 3$.
+Conversely, choosing any $\ell_1 \in L \setminus \{\ell_0\}$ together with the
+non-adjacent pair $\{r_3, r_4\}$ in $T_1$ yields an independent set of size $3$.
+Therefore $\alpha(G_t) = 3$.
+
+\emph{Average degree.} Counting degrees inside $L$ gives $a(a-1) + 1 =
+9t^2 - 21t + 13$. Inside $R$, each triple $T_q$ removes four degree
+incidences (two at $r_{3q+1}$ and one each at $r_{3q}, r_{3q+2}$), and the
+bridge adds $1$, giving $3t(3t-1) - 4t + 1 = 9t^2 - 7t + 1$. Thus
+\[
+  2m = 18t^2 - 28t + 14, \qquad
+  \bar{d}(G_t) = \frac{18t^2 - 28t + 14}{6t - 3}
+  = (3t - 3) - \frac{t - 5}{6t - 3} \le 3t - 3,
+\]
+since $t \ge 5$ and $6t - 3 > 0$.
+
+\emph{Quadratic form bound.} Define $f_1(x) = \sum_{u \in L} x_u$ and
+$f_2(x) = \sum_{u \in R} x_u$. For any $x \in \mathbb{R}^n$ with
+$f_1(x) = f_2(x) = 0$, dropping the non-negative bridge term yields
+\[
+  x^{\mathsf{T}} L(G_t) x
+  \ge \frac{1}{2}\sum_{u,v \in L} (x_u - x_v)^2
+    + \frac{1}{2}\sum_{u,v \in R} (x_u - x_v)^2
+    - \sum_{q=0}^{t-1} \bigl[(x_{r_{3q}} - x_{r_{3q+1}})^2
+      + (x_{r_{3q+1}} - x_{r_{3q+2}})^2\bigr].
+\]
+For any subset $S$ with $\sum_{u \in S} x_u = 0$, we have the exact identity
+$\frac{1}{2}\sum_{u,v \in S} (x_u - x_v)^2 = |S| \sum_{u \in S} x_u^2$.
+Moreover, for every triple $(p, q, r) \in \mathbb{R}^3$,
+\[
+  3(p^2 + q^2 + r^2) - (p - q)^2 - (q - r)^2
+  = (p + q + r)^2 + (p - r)^2 \ge 0.
+\]
+Hence the deleted $P_3$ contribution is at most $3 \sum_{u \in R} x_u^2$.
+Therefore
+\[
+  x^{\mathsf{T}} L(G_t) x
+  \ge (3t - 3)\sum_{u \in L} x_u^2 + (3t - 3)\sum_{u \in R} x_u^2
+  = (3t - 3)\,\|x\|_2^2
+  \ge \bar{d}(G_t)\,\|x\|_2^2.
+\]
+Applying Lemma~\ref{lem:codim2} yields
+\[
+  \LE(G_t) < 4\bar{d}(G_t) \le 4(3t - 3) = 12t - 12 = 2\bigl(n - \alpha(G_t)\bigr). \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+Because the two smallest eigenvalues satisfy $\mu_1 = 0$ and $\mu_2 = O(1/t)$
+while $\mu_3 = 3t - 3 \ge \bar{d}(G_t)$ for all $t \ge 5$, the violation margin
+approaches
+\[
+  \lim_{t \to \infty} \bigl(\LE(G_t) - 2(n - \alpha(G_t))\bigr)
+  = \lim_{t \to \infty} \left(-\frac{4(t-5)}{6t-3} - 2\mu_2(G_t)\right)
+  = -\frac{2}{3}.
+\]
+Determining the minimum order $n_{\min} \in [11, 27]$ of a connected counterexample
+to~\eqref{eq:conj} across all graphs remains open.
+\end{remark}
+
+\section{Computational Evidence and Exhaustive Verification}
+
+\subsection{Exhaustive \texorpdfstring{$n = 10$}{n = 10} Enumeration and Tight Families}
+
+Using \texttt{nauty-geng} (version 2.9.3) in 24 parallel shards, we scanned all
+$11{,}716{,}571$ non-isomorphic connected graphs on $n = 10$ vertices in $4.3$
+seconds using exact bitmask branch-and-bound for $\alpha(G)$ and Householder
+tridiagonalization with implicit QL shifts for $L(G)$ (cross-checked against
+\texttt{numpy.linalg.eigvalsh} on $1{,}000$ graphs to max error
+$1.33 \times 10^{-14}$). Zero violations of~\eqref{eq:conj} occurred at
+$n = 10$. The Top-30 tightest graphs were independently re-verified using
+60-digit \texttt{mpmath} arithmetic.
+
+Exactly four connected $10$-vertex graphs attain equality
+$\LE(G) = 2(n - \alpha(G))$: the complete graph $K_{10}$ ($\alpha = 1$),
+$K_{5,5}$ ($\alpha = 5$), the cocktail-party graph $K_{10} - M_5$ ($\alpha = 2$),
+and the clique prism $K_5 \square K_2$ ($\alpha = 2$). The last graph belongs
+to a simple infinite equality family: for every $k \ge 2$, the Cartesian product
+$K_k \square K_2$ has $n = 2k$, $\alpha = 2$, $\bar{d} = k$, and Laplacian
+spectrum $\{0^{(1)}, 2^{(1)}, k^{(k-1)}, (k+2)^{(k-1)}\}$, so
+$\LE(K_k \square K_2) = k + (k-2) + 2(k-1) = 4k - 4 = 2(n - \alpha)$. The
+fifth-tightest graph at $n = 10$ is $\mathrm{Barbell}(5,5)$ with margin
+$+0.203124$.
+
+\subsection{High-Precision Verification of \texorpdfstring{$G_t$}{Gt}}
+
+Table~\ref{tab:Gt} lists 60-digit \texttt{mpmath} spectral values for small
+members of the counterexample family $G_t$, confirming Theorem~\ref{thm:main}.
+
+\begin{table}[htbp]
+\centering
+\caption{High-precision \texttt{mpmath} verification ($\mathrm{dps}=60$) of
+  $G_t = K_{3t-3} -_{\mathrm{bridge}} (K_{3t} - tP_3)$ ($\alpha = 3$).}
+\label{tab:Gt}
+\begin{tabular}{rrrrrrr}
+\toprule
+$t$ & $n$ & $m$ & $\bar{d}$ & $\mu_2$ & $\mu_3$ & $\LE(G_t) - 2(n-3)$ \\
+\midrule
+5  & 27 &  162 & 12.000000 & 0.130975 & 12.0 & $-0.261949$ \\
+6  & 33 &  247 & 14.969697 & 0.109225 & 15.0 & $-0.339661$ \\
+7  & 39 &  350 & 17.948718 & 0.093724 & 18.0 & $-0.392576$ \\
+8  & 45 &  471 & 20.933333 & 0.082101 & 21.0 & $-0.430869$ \\
+10 & 57 &  767 & 26.912281 & 0.065813 & 27.0 & $-0.482504$ \\
+12 & 69 & 1135 & 32.898551 & 0.054933 & 33.0 & $-0.515663$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Verification in Lean~4}
+
+Lemma~\ref{lem:codim2} and Theorem~\ref{thm:main} have been formalized in
+Lean~4.36.0 against Mathlib~v4.36.0 (commit \texttt{fc4f59e5}) in the
+module \texttt{RouteC.LaplacianEnergyN2b}, exporting:
+\begin{itemize}
+  \item \texttt{RouteC.laplacianEnergy\_lt\_four\_mul\_avgDegree}
+    (Lemma~\ref{lem:codim2});
+  \item \texttt{RouteC.cazenave\_n2b\_disproved}
+    (Theorem~\ref{thm:main} for all $t \ge 5$);
+  \item \texttt{RouteC.cazenave\_n2b\_counterexample\_n27}
+    (the smallest member of the family $G_t$, at $t = 5, n = 27$).
+\end{itemize}
+The project compiles with exit code~$0$, zero errors, zero warnings, zero
+\texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\_decide}. Axiom
+auditing via \texttt{\#print axioms} confirms that every exported theorem
+depends solely on the standard axioms
+\texttt{[propext, Classical.choice, Quot.sound]}.
+
+\section*{Data and Code Availability}
+
+The Lean~4.36.0 files (\texttt{LaplacianEnergyN2b.lean} and
+\texttt{verify\_axioms.lean}), C++17 search engines, Python/\texttt{mpmath}
+verifiers, and SHA-256 receipts are archived in the standalone repository:
+\begin{center}
+\small\url{https://github.com/aaddbda/laplacian-energy-counterexample-lean}
+\end{center}
+with Zenodo DOI placeholder \texttt{10.5281/zenodo.PENDING} (to be backfilled
+upon minting).
+
+\section*{Funding, Conflict of Interest, and AI Assistance Statement}
+
+This work received no external funding. The author declares no competing
+interests. AI coding and proof-engineering assistants were used to help draft
+search software, LaTeX formatting, and Lean~4 formalization code; every
+mathematical statement, computational receipt, and formal theorem was
+independently checked by the Lean~4.36.0 kernel and/or 60-digit \texttt{mpmath}
+arithmetic.
+
+\FloatBarrier
+
+\begin{thebibliography}{9}
+
+\bibitem{GutmanZhou2006}
+I.~Gutman and B.~Zhou,
+\emph{Laplacian energy of a graph},
+Linear Algebra and its Applications \textbf{414} (2006), 29--37.
+
+\bibitem{Fajtlowicz1988}
+S.~Fajtlowicz,
+\emph{On conjectures of Graffiti},
+Discrete Mathematics \textbf{72} (1988), 113--118.
+
+\bibitem{KumarPragada2026}
+H.~Kumar and S.~Pragada,
+\emph{Energy and independence number},
+arXiv:2607.19817 (2026).
+\url{https://arxiv.org/abs/2607.19817}
+
+\bibitem{Cazenave2026}
+T.~Cazenave,
+\emph{Lemmas and conjectures in spectral graph theory},
+arXiv:2611.03879v2 (2026).
+\url{https://arxiv.org/abs/2611.03879}
+
+\end{thebibliography}
+
+\end{document}
