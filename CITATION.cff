@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this formal proof, code, or paper, please cite it as below."
-title: "An Infinite Family of Counterexamples to the Laplacian Energy–Independence Number Conjecture, Formally Verified in Lean 4"
-version: 1.0.0
+title: "Unbounded and Minimal-Order Disproofs of the Laplacian and Signless Laplacian Energy–Independence Number Conjectures in Lean 4"
+version: 2.0.0
 date-released: 2026-12-25
 license: Apache-2.0
 repository-code: "https://github.com/aaddbda/laplacian-energy-counterexample-lean"
@@ -14,6 +14,7 @@ authors:
     orcid: "https://orcid.org/0009-0005-2875-719X"
 keywords:
   - Laplacian energy
+  - signless Laplacian energy
   - independence number
   - spectral graph theory
   - counterexample

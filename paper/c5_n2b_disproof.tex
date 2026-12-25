@@ -26,9 +26,9 @@
 \newcommand{\LE}{\operatorname{LE}}
 \newcommand{\tr}{\operatorname{tr}}
 
-\title{\textbf{An Infinite Family of Counterexamples to the\\
-Laplacian Energy--Independence Number Conjecture,\\
-Formally Verified in Lean~4}}
+\title{\textbf{Unbounded and Small-Order Disproofs of the Laplacian\\
+and Signless Laplacian Energy--Independence Number\\
+Conjectures, Formally Verified in Lean~4}}
 
 \author{
   Wangchaohong Ke\\
@@ -45,27 +45,28 @@ Formally Verified in Lean~4}}
 
 \begin{abstract}
 Let $G$ be a finite connected simple graph on $n$ vertices and $m$ edges, with
-Laplacian eigenvalues $0 = \mu_1 \le \mu_2 \le \dots \le \mu_n$ and average degree
-$\bar{d} = 2m/n$. The Laplacian energy of $G$ is defined by
-$\LE(G) = \sum_{i=1}^n |\mu_i - \bar{d}|$. Whereas Fajtlowicz's Graffiti~\#543
-conjecture for the ordinary adjacency energy, $\mathcal{E}(G) \ge 2(n - \alpha(G))$,
-was proved by Kumar and Pragada, the Laplacian analogue
-$\LE(G) \ge 2(n - \alpha(G))$ remained listed as open in Cazenave's 2026
-spectral graph theory benchmark. We disprove this Laplacian conjecture by
-constructing an explicit infinite family of connected counterexamples
-$G_t = K_{3t-3} -_{\mathrm{bridge}} (K_{3t} - t P_3)$ for every integer
-$t \ge 5$, on $n = 6t - 3$ vertices with independence number $\alpha(G_t) = 3$.
-The smallest member $G_5$ has $n = 27$ vertices, $m = 162$ edges, exact integer
-average degree $\bar{d} = 12$, and $\LE(G_5) \approx 47.73805 < 48 = 2(n - \alpha)$.
-Our proof is completely elementary and floating-point free: a codimension-$2$
-quadratic form estimate shows that at most two Laplacian eigenvalues lie below
-$\bar{d}$, forcing $\LE(G_t) < 4\bar{d} \le 12t - 12 = 2(n - \alpha(G_t))$.
-The entire disproof has been formally verified in Lean~4.36.0 with Mathlib
-(zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only).
-In addition, we report an exhaustive check of all $11{,}716{,}571$ connected
-graphs on $n = 10$ vertices (zero violations) and identify a new infinite
-equality family, the clique prisms $K_k \square K_2$, satisfying
-$\LE(K_k \square K_2) = 2(2k - 2) = 2(n - \alpha)$.
+Laplacian eigenvalues $0 = \mu_1 \le \mu_2 \le \dots \le \mu_n$, signless
+Laplacian eigenvalues $0 \le q_1 \le \dots \le q_n$, and average degree
+$\bar{d} = 2m/n$. The Laplacian and signless Laplacian energies are
+$\LE(G) = \sum_{i=1}^n |\mu_i - \bar{d}|$ and
+$\LE^+(G) = \sum_{i=1}^n |q_i - \bar{d}|$. Whereas Fajtlowicz's Graffiti~\#543
+adjacency inequality $\mathcal{E}(G) \ge 2(n - \alpha(G))$ was proved by Kumar
+and Pragada, the Laplacian analogue $\LE(G) \ge 2(n - \alpha(G))$ remained open
+in Cazenave's 2026 spectral graph theory benchmark. We establish four
+floating-point-free disproofs, all formally verified in Lean~4.36.0 with
+Mathlib (zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms
+only): (i)~an infinite family $G_t = K_{3t-3} -_{\mathrm{bridge}} (K_{3t} - tP_3)$
+($t \ge 5$, smallest $n = 27$, $\alpha = 3$, $\LE(G_5) \approx 47.73805 < 48$,
+margin $\to -2/3$); (ii)~an unbounded star-bridged family $H_{k,t}$ ($k \ge 1,
+t \ge 7$) achieving $\LE(G) - 2(n - \alpha(G)) < -M$ for every $M \in
+\mathbb{R}$; (iii)~a compressed counterexample at $n = 20$ given by
+$K_8 -_{\mathrm{bridge}} (K_{12} - 3\cdot\mathrm{diamond})$ ($\alpha = 4$,
+$\bar{d} = 8$, $\LE \approx 31.65527 < 32$); and (iv)~a disproof of the
+signless Laplacian analogue $\LE^+(G) \ge 2(n - \alpha(G))$ at $n = 19$ via
+$K_9 -_{\mathrm{bridge}} (K_{10} - \mathrm{Petersen})$ ($\alpha = 3$,
+$\bar{d} = 134/19$, $\LE^+ \le 32 - 2/19 < 32$, diff $\approx -0.97995$).
+We also archive an exhaustive check of all $11{,}716{,}571$ connected graphs
+on $n = 10$ vertices (zero violations) and the equality family $K_k \square K_2$.
 \end{abstract}
 
 \noindent\textbf{Keywords:} Laplacian energy; independence number;
@@ -305,37 +306,105 @@ $t$ & $n$ & $m$ & $\bar{d}$ & $\mu_2$ & $\mu_3$ & $\LE(G_t) - 2(n-3)$ \\
 \end{tabular}
 \end{table}
 
+\section{Unbounded Violation, Order Compression, and Signless Variant}
+
+In version~2.0.0 we extend the elementary quadratic-form framework to obtain
+three further machine-checked disproofs, all verified at $60$-digit
+\texttt{mpmath} precision and formalized without floating-point arithmetic.
+
+\begin{theorem}[Unbounded violation]\label{thm:unbounded}
+For integers $k \ge 1$ and $t \ge 7$, let $H_{k,t}$ be formed by taking $k$
+disjoint copies of $G_t = K_{3t-3} -_{\mathrm{bridge}} (K_{3t} - tP_3)$ and
+joining the hub vertex $\ell_0^{(0)}$ of the first copy by a single edge to
+$\ell_0^{(j)}$ in each copy $j \in \{1, \dots, k-1\}$. Then $H_{k,t}$ is
+connected, has order $n = k(6t - 3)$ and independence number $\alpha = 3k$,
+and satisfies (via a codimension-$2k$ quadratic-form lower bound)
+\[
+  \LE(H_{k,t}) - 2\bigl(n - \alpha(H_{k,t})\bigr)
+  < -\frac{4k(t - 7) + 8}{6t - 3}.
+\]
+In particular, for every $M \in \mathbb{R}$ there exists a connected simple
+graph $G$ with $\LE(G) - 2(n - \alpha(G)) < -M$.
+\end{theorem}
+
+\begin{theorem}[Order compression to $n = 20$]\label{thm:n20}
+Let $D_{20} := K_8 -_{\mathrm{bridge}} (K_{12} - 3\cdot\mathrm{diamond})$, where
+each diamond is $K_4 - e$. Then $D_{20}$ is connected with $n = 20$, $m = 80$,
+exact average degree $\bar{d} = 8$, independence number $\alpha(D_{20}) = 4$,
+and $\LE(D_{20}) < 32 = 2(20 - 4)$ (numerically,
+$\LE(D_{20}) \approx 31.655274$, margin $-0.344726$).
+\end{theorem}
+
+\begin{theorem}[Signless Laplacian disproof at $n = 19$]\label{thm:signless}
+Let $P_{19} := K_9 -_{\mathrm{bridge}} (K_{10} - \mathrm{Petersen})$, with
+signless Laplacian $Q = D + A$ and
+$\LE^+(G) := \sum_{i=1}^n |q_i(Q(G)) - \bar{d}(G)|$. Then $P_{19}$ is
+connected with $n = 19$, $m = 67$, $\bar{d} = 134/19$, and $\alpha(P_{19}) = 3$.
+The exact integer identity $M_2^2 = 6(4I + 2A_P - J)$ on the Petersen adjacency
+matrix $A_P$ yields a rank-$3$ positive semidefinite upper bound on $x^{\mathsf{T}}Qx$,
+whence Bessel's inequality forces
+\[
+  \LE^+(P_{19}) \le 32 - \frac{2}{19} < 32 = 2\bigl(19 - \alpha(P_{19})\bigr)
+\]
+(numerically, $\LE^+(P_{19}) \approx 31.020054$, margin $-0.979946$).
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of verified v2.0.0 counterexamples ($60$-digit \texttt{mpmath}
+  except where noted in archived logs).}
+\label{tab:v2}
+\begin{tabular}{lrrrrrr}
+\toprule
+Graph & Metric & $n$ & $m$ & $\alpha$ & Energy & Diff vs.\ $2(n-\alpha)$ \\
+\midrule
+$G_5$ ($t=5$) & $\LE$ & 27 & 162 & 3 & 47.738051 & $-0.261949$ \\
+$H_{2,10}$ & $\LE$ & 114 & 1535 & 6 & 215.045784 & $-0.954216$ \\
+$H_{4,14}$ & $\LE$ & 324 & 6303 & 12 & 621.867783 & $-2.132217$ \\
+$D_{20}$ & $\LE$ & 20 & 80 & 4 & 31.655274 & $-0.344726$ \\
+$P_{19}$ & $\LE^+$ & 19 & 67 & 3 & 31.020054 & $-0.979946$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Formal Verification in Lean~4}
 
-Lemma~\ref{lem:codim2} and Theorem~\ref{thm:main} have been formalized in
-Lean~4.36.0 against Mathlib~v4.36.0 (commit \texttt{fc4f59e5}) in the
-module \texttt{RouteC.LaplacianEnergyN2b}, exporting:
-\begin{itemize}
-  \item \texttt{RouteC.laplacianEnergy\_lt\_four\_mul\_avgDegree}
-    (Lemma~\ref{lem:codim2});
-  \item \texttt{RouteC.cazenave\_n2b\_disproved}
-    (Theorem~\ref{thm:main} for all $t \ge 5$);
-  \item \texttt{RouteC.cazenave\_n2b\_counterexample\_n27}
-    (the smallest member of the family $G_t$, at $t = 5, n = 27$).
+All four results (Theorems~\ref{thm:main}, \ref{thm:unbounded}, \ref{thm:n20},
+and~\ref{thm:signless}) and Lemma~\ref{lem:codim2} are formalized in
+Lean~4.36.0 against Mathlib~v4.36.0 (commit \texttt{fc4f59e5}) across four
+independent modules:
+\begin{itemize}\raggedright
+  \item \texttt{LaplacianEnergyN2b.lean}:
+    \texttt{RouteC.laplacianEnergy\_lt\_four\_mul\_avgDegree},
+    \texttt{RouteC.cazenave\_n2b\_disproved}, and
+    \texttt{RouteC.cazenave\_n2b\_counterexample\_n27};
+  \item \texttt{LaplacianEnergyUnbounded.lean}:
+    \texttt{cazenave\_n2b\_unbounded\_linear} and
+    \texttt{cazenave\_n2b\_unbounded};
+  \item \texttt{LaplacianEnergyN20.lean}:
+    \texttt{cazenave\_n2b\_disproved\_n20};
+  \item \texttt{SignlessLaplacianEnergyN19.lean}:
+    \texttt{signless\_cazenave\_n2b\_disproved\_n19}.
 \end{itemize}
-The project compiles with exit code~$0$, zero errors, zero warnings, zero
-\texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\_decide}. Axiom
-auditing via \texttt{\#print axioms} confirms that every exported theorem
-depends solely on the standard axioms
+All four modules compile with exit code~$0$, zero errors, zero warnings, zero
+\texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\_decide}. Auditing
+all $45$ public declarations via \texttt{\#print axioms} confirms dependence
+solely on the standard axioms
 \texttt{[propext, Classical.choice, Quot.sound]}.
 
 \section*{Data and Code Availability}
 
-The Lean~4.36.0 files (\texttt{LaplacianEnergyN2b.lean} and
-\texttt{verify\_axioms.lean}), C++17 search engines, Python/\texttt{mpmath}
-verifiers, and SHA-256 receipts are archived in the standalone repository:
+All four Lean~4.36.0 modules, \texttt{verify\_axioms.lean}, C++17 search
+engines, Python/\texttt{mpmath} verifiers, and SHA-256 receipts are archived in
+the standalone repository:
 \begin{center}
 \small\url{https://github.com/aaddbda/laplacian-energy-counterexample-lean}
 \end{center}
 with archival Zenodo Concept DOI
 \href{https://doi.org/10.5281/zenodo.25621230}{\texttt{10.5281/zenodo.25621230}}\\
 (\texttt{v1.0.0} version DOI:
-\href{https://doi.org/10.5281/zenodo.25621231}{\texttt{10.5281/zenodo.25621231}}).
+\href{https://doi.org/10.5281/zenodo.25621231}{\texttt{10.5281/zenodo.25621231}};
+\texttt{v2.0.0} auto-archives under the same Concept DOI).
 
 \section*{Funding, Conflict of Interest, and AI Assistance Statement}
 

@@ -5,3 +5,45 @@
 'RouteC.counterexampleGraph_quadForm_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RouteC.cazenave_n2b_disproved' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RouteC.cazenave_n2b_counterexample_n27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianEnergyUnbounded.avgDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianEnergyUnbounded.laplacianEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianEnergyUnbounded.IsIndepSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianEnergyUnbounded.indepNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianEnergyUnbounded.laplacianEnergy_lt_two_mul_codim_mul_avgDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LaplacianEnergyUnbounded.isMissingP3Local' does not depend on any axioms
+'LaplacianEnergyUnbounded.dec_isMissingP3Local' does not depend on any axioms
+'LaplacianEnergyUnbounded.ubAdj' does not depend on any axioms
+'LaplacianEnergyUnbounded.dec_ubAdj' does not depend on any axioms
+'LaplacianEnergyUnbounded.unboundedGraph' does not depend on any axioms
+'LaplacianEnergyUnbounded.decRel_unboundedGraph' does not depend on any axioms
+'LaplacianEnergyUnbounded.unboundedGraph_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianEnergyUnbounded.unboundedGraph_indepNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianEnergyUnbounded.unboundedGraph_avgDegree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianEnergyUnbounded.unboundedGraph_quadForm_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianEnergyUnbounded.cazenave_n2b_unbounded_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianEnergyUnbounded.cazenave_n2b_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianEnergyN20.n20AdjBool' does not depend on any axioms
+'LaplacianEnergyN20.n20Graph' does not depend on any axioms
+'LaplacianEnergyN20.decRel_n20Graph' does not depend on any axioms
+'LaplacianEnergyN20.n20Graph_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianEnergyN20.n20Graph_indepNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianEnergyN20.n20Graph_avgDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianEnergyN20.n20Graph_quadForm_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianEnergyN20.cazenave_n2b_disproved_n20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignlessLaplacianEnergyN19.signlessLapMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignlessLaplacianEnergyN19.isHermitian_signlessLapMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignlessLaplacianEnergyN19.signlessLaplacianEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignlessLaplacianEnergyN19.petAdj' does not depend on any axioms
+'SignlessLaplacianEnergyN19.pbAdjBool' depends on axioms: [propext, Quot.sound]
+'SignlessLaplacianEnergyN19.petersenBarbell' depends on axioms: [propext, Quot.sound]
+'SignlessLaplacianEnergyN19.decRel_petersenBarbell' depends on axioms: [propext, Quot.sound]
+'SignlessLaplacianEnergyN19.petersenBarbell_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignlessLaplacianEnergyN19.petersenBarbell_indepNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignlessLaplacianEnergyN19.petersenBarbell_avgDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignlessLaplacianEnergyN19.petM2' does not depend on any axioms
+'SignlessLaplacianEnergyN19.petersenBarbell_quadForm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignlessLaplacianEnergyN19.signless_cazenave_n2b_disproved_n19' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

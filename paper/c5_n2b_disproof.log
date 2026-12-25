@@ -409,8 +409,8 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 6
-4.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 5
+7.
  (t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -428,9 +428,9 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmss' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [2] [3] [4] [5]
+ [2] [3] [4] [5] [6]
 (c5_n2b_disproof.aux)
 Package rerunfilecheck Info: File `c5_n2b_disproof.out' has not changed.
-(rerunfilecheck)             Checksum: 86BD4275883A408698AC5B4CA195BAAC;1657.
+(rerunfilecheck)             Checksum: F2ABEB8584F425BB1E4F7452E16219CE;2018.
  )
-Output written on c5_n2b_disproof.xdv (5 pages, 34156 bytes).
+Output written on c5_n2b_disproof.xdv (6 pages, 40408 bytes).

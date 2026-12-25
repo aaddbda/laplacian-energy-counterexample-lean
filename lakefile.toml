@@ -1,7 +1,7 @@
 name = "LaplacianEnergyN2b"
-version = "1.0.0"
-keywords = ["math", "spectral-graph-theory", "lean4"]
-defaultTargets = ["LaplacianEnergyN2b"]
+version = "2.0.0"
+keywords = ["math", "spectral-graph-theory", "laplacian-energy", "lean4"]
+defaultTargets = ["LaplacianEnergyN2b", "LaplacianEnergyUnbounded", "LaplacianEnergyN20", "SignlessLaplacianEnergyN19"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -16,3 +16,12 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "LaplacianEnergyN2b"
+
+[[lean_lib]]
+name = "LaplacianEnergyUnbounded"
+
+[[lean_lib]]
+name = "LaplacianEnergyN20"
+
+[[lean_lib]]
+name = "SignlessLaplacianEnergyN19"
